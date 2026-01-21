@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome, Admin! - King Webtech's Domain</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="dialog-container">
+            <div class="character-display">
+                <img src="{{ url_for('static', filename='king.jpg') }}" alt="King Webtech" class="character-image">
+                <h1 class="character-name">King Webtech</h1>
+            </div>
+
+            <div class="dialog-box">
+                <p class="dialog-text">Oh! Aku mengenalimu!</p>
+                <p class="dialog-text">Kau adalah seorang admin yang bijaksana!</p>
+                <p class="dialog-text">Sebagai tanda penghormatanku, aku akan memberikanmu hadiah istimewa...</p>
+
+                <div class="flag-display">
+                    <p
+                        style="color: var(--text-gold); margin-bottom: 15px; font-family: 'Cinzel', serif; font-size: 1.2rem;">
+                        🏆 FLAG CTF 🏆</p>
+                    <p class="flag-text">THPCTF{5eJAraH_k!n6MeLAWAn_30oR4N9}</p>
+                </div>
+
+                <p class="dialog-text">Selamat! Kau telah membuktikan dirimu sebagai pejuang sejati!</p>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="/logout" class="logout-link" style="font-size: 1.1rem;">Keluar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>256</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Menggunakan Font Google untuk tampilan lebih bagus -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">BrandSaya</div>
+        <ul class="nav-links">
+            <li><a href="/">Beranda</a></li>
+            <li><a href="#">Tentang</a></li>
+            <li><a href="#">Layanan</a></li>
+            <li><a href="#">Kontak</a></li>
+        </ul>
+        {% if session.get('username') %}
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <span style="color: #4a90e2; font-weight: 500;">{{ session['username'] }}</span>
+            <a href="{{ url_for('logout') }}" class="btn-primary">Logout</a>
+        </div>
+        {% else %}
+        <a href="{{ url_for('login') }}" class="btn-primary">Login</a>
+        {% endif %}
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION & SEARCH BAR -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Temukan Apa yang Anda Cari</h1>
+            <p>Website modern, cepat, dan ringan tanpa framework.</p>
+
+            <form class="search-container" action="{{ url_for('search') }}" method="GET">
+                <input type="text" name="q" id="searchInput" placeholder="Cari sesuatu..." value="{{ search_query }}"
+                    required>
+                <button type="submit">Cari</button>
+            </form>
+        </div>
+    </header>
+
+    <!-- CARDS SECTION -->
+    <section class="cards-section">
+        <div class="container">
+            <h2>Koleksi Kami</h2>
+
+            {% if error %}
+            <div style="background: #ffebee; color: #c62828; padding: 1rem; border-radius: 10px; margin-bottom: 2rem;">
+                <strong>Error:</strong> {{ error }}
+            </div>
+            {% endif %}
+
+            {% if cards %}
+            <div class="cards-grid">
+                {% for card in cards %}
+                <div class="card">
+                    <img src="{{ card['image'] }}" alt="{{ card['title'] }}" class="card-image"
+                        onerror="this.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'">
+                    <div class="card-content">
+                        <h3 class="card-title">{{ card['title'] }}</h3>
+                        <p class="card-description">{{ card['description'] }}</p>
+                        <span class="card-category">{{ card['category'] }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="no-results">
+                <p>Tidak ada hasil yang ditemukan untuk pencarian "{{ search_query }}".</p>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

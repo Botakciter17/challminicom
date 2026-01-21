@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King Webtech's Domain</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="dialog-container">
+            <div class="character-display">
+                <img src="{{ url_for('static', filename='king.jpg') }}" alt="King Webtech" class="character-image">
+                <h1 class="character-name">??? King Webtech ???</h1>
+            </div>
+            
+            <div class="dialog-box" id="dialogBox">
+                <p class="dialog-text" id="dialogText">...</p>
+                <button class="next-button" id="nextButton" onclick="nextDialog()">Lanjutkan ▶</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dialogs = [
+            "Hei kau siapa!!!",
+            "Kenapa kau bisa kesini?",
+            "Ini adalah web buatan ku!!",
+            "Apa kau tidak mengenal ku?",
+            "Aku adalah Fauzan sang King Webtech yang melawan 30 orang dan menjadi juara satu!",
+            "Lalu... siapa kau?"
+        ];
+        
+        let currentDialog = 0;
+        
+        function nextDialog() {
+            currentDialog++;
+            
+            if (currentDialog < dialogs.length) {
+                const dialogText = document.getElementById('dialogText');
+                dialogText.textContent = dialogs[currentDialog];
+                
+                // Add typing animation
+                dialogText.style.animation = 'none';
+                setTimeout(() => {
+                    dialogText.style.animation = '';
+                }, 10);
+            } else {
+                // Show login button
+                const dialogBox = document.getElementById('dialogBox');
+                dialogBox.innerHTML = `
+                    <p class="dialog-text">Untuk melanjutkan, kau harus memperkenalkan dirimu...</p>
+                    <a href="/login" class="login-button">Perkenalkan Diri ⚔️</a>
+                `;
+            }
+        }
+        
+        // Initialize first dialog
+        window.onload = function() {
+            document.getElementById('dialogText').textContent = dialogs[0];
+        };
+    </script>
+</body>
+</html>

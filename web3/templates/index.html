@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerajaan Uspet - Rescue Mission</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: #121212;
+            color: #e0e0e0;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background: #1e1e1e;
+            padding: 40px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            color: #FFD700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            font-size: 24px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+        }
+
+        img {
+            width: 100%;
+            max-width: 500px;
+            border: 2px solid #444;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .dialog-box {
+            background: #252525;
+            padding: 20px;
+            border-left: 4px solid #FFD700;
+            text-align: left;
+            margin-bottom: 30px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .dialog-box p {
+            margin: 8px 0;
+        }
+
+        .king-blue {
+            color: #5dade2;
+            font-weight: bold;
+        }
+
+        /* Kept distinct for characters */
+        .king-red {
+            color: #ec7063;
+            font-weight: bold;
+        }
+
+        .stranger {
+            color: #f4d03f;
+            font-weight: bold;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            padding: 12px;
+            width: 80%;
+            margin: 10px 0;
+            background: #2a2a2a;
+            border: 1px solid #444;
+            color: #FFD700;
+            font-family: 'Courier New', monospace;
+            border-radius: 2px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #FFD700;
+        }
+
+        button {
+            padding: 12px 30px;
+            background-color: #FFD700;
+            color: #121212;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            border-radius: 2px;
+            margin-top: 10px;
+            transition: opacity 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .flag {
+            font-size: 20px;
+            color: #FFD700;
+            font-weight: bold;
+            margin-top: 30px;
+            border: 1px dashed #FFD700;
+            padding: 20px;
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .error {
+            color: #e74c3c;
+            margin-top: 20px;
+            font-weight: bold;
+            background: rgba(231, 76, 60, 0.1);
+            padding: 10px;
+            border: 1px solid #e74c3c;
+            display: inline-block;
+        }
+
+        a {
+            color: #666;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        a:hover {
+            color: #999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        {% if success %}
+        <h1>Kebebasan untuk Kerajaan Uspet!</h1>
+        <img src="{{ url_for('static', filename='free.png') }}" alt="Raja Bebas">
+
+        <div class="dialog-box" style="border-left-color: #27ae60;">
+            <p><span class="king-blue">King Webtech:</span> "Terima kasih pahlawan! Akhirnya kami bebas!"</p>
+            <p><span class="king-red">King Kong:</span> "Kami tidak akan melupakan jasamu. Ini hadiah untukmu."</p>
+        </div>
+
+        <div class="flag">
+            {{ flag }}
+        </div>
+        <br><br>
+        <a href="/">Kembali ke awal</a>
+
+        {% else %}
+        <h1>Rescue Mission</h1>
+        <img src="{{ url_for('static', filename='prison.png') }}" alt="Raja Dipenjara">
+
+        <div class="dialog-box">
+            <p><span class="stranger">???:</span> "Hei kenapa kau bisa disini!"</p>
+            <p><span class="king-blue">King Webtech & King Kong:</span> "Kami adalah raja dari kerajaan uspet."</p>
+            <p><span class="king-blue">King Webtech:</span> "Aku yang baju biru adalah King Webtech."</p>
+            <p><span class="king-red">King Kong:</span> "Sedangkan aku yang baju merah adalah King Kong."</p>
+            <p><span class="king-blue">King Webtech:</span> "Tolong bantu kami buka penjara ini dengan memasukan kode
+                rahasia."</p>
+        </div>
+
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username (Hint: admin?)" required autocomplete="off"><br>
+            <input type="password" name="password" placeholder="Masukan Kode (8 Digit)" required autocomplete="off"><br>
+            <button type="submit">BUKA PENJARA</button>
+        </form>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+        {% endif %}
+    </div>
+
+</body>
+
+</html>

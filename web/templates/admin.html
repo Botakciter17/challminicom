@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">BrandSaya</div>
+        <ul class="nav-links">
+            <li><a href="/">Beranda</a></li>
+            <li><a href="#">Tentang</a></li>
+            <li><a href="#">Layanan</a></li>
+            <li><a href="#">Kontak</a></li>
+        </ul>
+        <a href="{{ url_for('logout') }}" class="btn-primary">Logout</a>
+    </nav>
+
+    <!-- ADMIN DASHBOARD -->
+    <div class="admin-page">
+        <div class="admin-container">
+            <div class="welcome-section">
+                <h1>🎉 Selamat Datang, {{ username }}!</h1>
+                <p style="color: #666; font-size: 1.1rem; margin-top: 1rem;">Anda berhasil login sebagai admin.</p>
+            </div>
+
+            <div class="flag-section">
+                <h2>🚩 Your Flag</h2>
+                <div class="flag-box">
+                    <code>{{ flag }}</code>
+                </div>
+                <p style="color: #666; margin-top: 1rem; text-align: center;">
+                    Congratulations! You've successfully completed the SQL injection challenge! 🎊
+                </p>
+            </div>
+
+            <!-- PROFILE SECTION -->
+            <div
+                style="text-align: center; margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, #F63049 0%, #ff4b2b 100%); border-radius: 15px; box-shadow: 0 10px 40px rgba(246,48,73,0.3);">
+                <img src="{{ url_for('static', filename='king_profile.jpg') }}" alt="King Webtech Profile"
+                    style="width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 5px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.2); margin-bottom: 1.5rem;">
+                <p
+                    style="color: #fff; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                    "Katakan pada dapur mbg agar tidak perlu masak hari ini,<br>
+                    biarkan king web tech yang memasak hari ini 🔥"
+                </p>
+                <p style="color: #ffd700; font-size: 1rem; font-weight: 500; font-style: italic;">
+                    - Fauzan King Webtech 2026
+                </p>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="/" class="btn-primary"
+                    style="display: inline-block; text-decoration: none; padding: 12px 30px;">
+                    Kembali ke Beranda
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

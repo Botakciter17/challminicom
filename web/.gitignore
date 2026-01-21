@@ -1,0 +1,9 @@
+challenge.db
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+*.sqlite
+*.sqlite3
+.DS_Store
